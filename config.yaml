@@ -1,0 +1,21 @@
+devices:
+  listen_port: 502
+  max_connections: 100
+  max_records: 500
+  shared_queue: true       # 실제 장비처럼 IP 하나에 큐 하나
+
+scenario:
+  enabled: true
+  interval_ms: 3000
+  initial_count: 6
+  device_ip: 192.168.1.100
+  same_timestamp_group: 3  # 같은 시각 3건 → EVENT_SEQ 1,2,3 검증
+
+  # 수집기 기준정보에 등록한 (module, channel) 슬롯
+  slots:
+    - { module: 1, channel: 1 }
+    - { module: 1, channel: 2 }
+    - { module: 1, channel: 3 }
+
+logging:
+  level: info
